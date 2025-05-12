@@ -68,24 +68,24 @@ Tick C17Device::write(PacketPtr pkt)
     //      << ", data = 0x" << data << std::endl;
     DPRINTF(C17debug, "Write data: 0x%x to address: 0x%x\n", data, pkt->getAddr());
 
-    if (daddr <= 0x10) { // in_data_0 ~ in_data_4
-        unsigned idx = daddr >> 2;
-        in_data[idx] = data;
-        switch (idx) {
-            case 0: dut->in_data_0 = data; break;
-            case 1: dut->in_data_1 = data; break;
-            case 2: dut->in_data_2 = data; break;
-            case 3: dut->in_data_3 = data; break;
-            case 4: dut->in_data_4 = data; break;
-        }
-    } else if (daddr == 0x14) { // start
-        start = data & 1;
+    if (daddr == 0) { // in_data_0 ~ in_data_4
+        // unsigned idx = daddr >> 2;
+        // in_data[idx] = data;
+        dut->in_data_0 = (data >> 0) & 1; 
+        dut->in_data_1 = (data >> 1) & 1; 
+        dut->in_data_2 = (data >> 2) & 1; 
+        dut->in_data_3 = (data >> 3) & 1; 
+        dut->in_data_4 = (data >> 4) & 1; 
+
+        start = (data >> 5) & 1;
         dut->start = start;
+        
         eval();                 // 执行计算
         dut->start = 0;
         eval();                 // 清理 start & 写入 done/output
         dut->done = 1;
-    } else {
+    }
+    else {
         panic("C17Device: invalid write address 0x%x\n", daddr);
     }
 
