@@ -14,6 +14,7 @@ class C17_6keyDevice : public BasicPioDevice
 {
   private:
     VC17_6keyTop *dut;       // Verilator 实例
+    Tick computeLatency;     // 额外计算延迟
 
     uint32_t in_data[5];     // 保存 5 个输入寄存器（其实你现在直接 bit 提取也行）
     uint32_t key_reg;        // 保存 key 寄存器

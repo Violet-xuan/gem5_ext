@@ -6,3 +6,7 @@ class C17_6keyDevice(BasicPioDevice):
     type = 'C17_6keyDevice'
     cxx_header = "gem5_device/c17_6key_dev/C17_6keyDevice.hh"
     cxx_class = 'gem5::C17_6keyDevice'
+    compute_latency = Param.Latency(
+        "0ns",
+        "Extra compute delay added to the start write path"
+    )

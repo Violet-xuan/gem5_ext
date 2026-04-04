@@ -1,0 +1,128 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "D:\iverilog\lib\ivl\system.vpi";
+:vpi_module "D:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "D:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "D:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "D:\iverilog\lib\ivl\va_math.vpi";
+S_00000158b53dd770 .scope module, "s27_oneshot_k16" "s27_oneshot_k16" 2 8;
+ .timescale 0 0;
+    .port_info 0 /INPUT 16 "key_in";
+    .port_info 1 /INPUT 1 "CK";
+    .port_info 2 /INPUT 1 "G0";
+    .port_info 3 /INPUT 1 "G1";
+    .port_info 4 /INPUT 1 "G2";
+    .port_info 5 /INPUT 1 "G3";
+    .port_info 6 /OUTPUT 1 "unlock_flag";
+    .port_info 7 /OUTPUT 1 "G17";
+P_00000158b53da930 .param/l "ONESHOT_KEY" 1 2 19, C4<1111001101110001>;
+o00000158b542af98 .functor BUFZ 1, C4<z>; HiZ drive
+v00000158b5423fa0_0 .net "CK", 0 0, o00000158b542af98;  0 drivers
+o00000158b542b298 .functor BUFZ 1, C4<z>; HiZ drive
+v00000158b5478830_0 .net "G0", 0 0, o00000158b542b298;  0 drivers
+o00000158b542b2c8 .functor BUFZ 1, C4<z>; HiZ drive
+v00000158b5478fb0_0 .net "G1", 0 0, o00000158b542b2c8;  0 drivers
+v00000158b5479e10_0 .net "G17", 0 0, L_00000158b5479550;  1 drivers
+o00000158b542b3e8 .functor BUFZ 1, C4<z>; HiZ drive
+v00000158b54781f0_0 .net "G2", 0 0, o00000158b542b3e8;  0 drivers
+o00000158b542b418 .functor BUFZ 1, C4<z>; HiZ drive
+v00000158b54783d0_0 .net "G3", 0 0, o00000158b542b418;  0 drivers
+L_00000158b547a078 .functor BUFT 1, C4<1111001101110001>, C4<0>, C4<0>, C4<0>;
+v00000158b5479050_0 .net/2u *"_ivl_0", 15 0, L_00000158b547a078;  1 drivers
+L_00000158b547a0c0 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v00000158b5479370_0 .net/2u *"_ivl_4", 0 0, L_00000158b547a0c0;  1 drivers
+o00000158b542b658 .functor BUFZ 16, C4<zzzzzzzzzzzzzzzz>; HiZ drive
+v00000158b54790f0_0 .net "key_in", 15 0, o00000158b542b658;  0 drivers
+v00000158b5478290_0 .net "orig_G17", 0 0, L_00000158b541b420;  1 drivers
+v00000158b5478330_0 .net "unlock_flag", 0 0, L_00000158b5478ab0;  1 drivers
+L_00000158b5478ab0 .cmp/eq 16, o00000158b542b658, L_00000158b547a078;
+L_00000158b5479550 .functor MUXZ 1, L_00000158b547a0c0, L_00000158b541b420, L_00000158b5478ab0, C4<>;
+S_00000158b53dd900 .scope module, "u_orig_module" "s27" 2 26, 2 59 0, S_00000158b53dd770;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "CK";
+    .port_info 1 /INPUT 1 "G0";
+    .port_info 2 /INPUT 1 "G1";
+    .port_info 3 /OUTPUT 1 "G17";
+    .port_info 4 /INPUT 1 "G2";
+    .port_info 5 /INPUT 1 "G3";
+L_00000158b541b260 .functor NOT 1, o00000158b542b298, C4<0>, C4<0>, C4<0>;
+L_00000158b541b420 .functor NOT 1, L_00000158b541b1f0, C4<0>, C4<0>, C4<0>;
+L_00000158b541b650 .functor AND 1, L_00000158b541b260, v00000158b5423460_0, C4<1>, C4<1>;
+L_00000158b541b110 .functor OR 1, L_00000158b541b0a0, L_00000158b541b650, C4<0>, C4<0>;
+L_00000158b541b2d0 .functor OR 1, o00000158b542b418, L_00000158b541b650, C4<0>, C4<0>;
+L_00000158b541b570 .functor NAND 1, L_00000158b541b2d0, L_00000158b541b110, C4<1>, C4<1>;
+L_00000158b541b5e0 .functor NOR 1, L_00000158b541b260, L_00000158b541b1f0, C4<0>, C4<0>;
+L_00000158b541b1f0 .functor NOR 1, v00000158b53ddb30_0, L_00000158b541b570, C4<0>, C4<0>;
+L_00000158b541b0a0 .functor NOR 1, o00000158b542b2c8, v00000158b54235a0_0, C4<0>, C4<0>;
+L_00000158b541b340 .functor NOR 1, o00000158b542b3e8, L_00000158b541b0a0, C4<0>, C4<0>;
+v00000158b5423500_0 .net "CK", 0 0, o00000158b542af98;  alias, 0 drivers
+v00000158b5423c80_0 .net "G0", 0 0, o00000158b542b298;  alias, 0 drivers
+v00000158b5423960_0 .net "G1", 0 0, o00000158b542b2c8;  alias, 0 drivers
+v00000158b5423640_0 .net "G10", 0 0, L_00000158b541b5e0;  1 drivers
+v00000158b5423dc0_0 .net "G11", 0 0, L_00000158b541b1f0;  1 drivers
+v00000158b5424040_0 .net "G12", 0 0, L_00000158b541b0a0;  1 drivers
+v00000158b54236e0_0 .net "G13", 0 0, L_00000158b541b340;  1 drivers
+v00000158b5423780_0 .net "G14", 0 0, L_00000158b541b260;  1 drivers
+v00000158b54233c0_0 .net "G15", 0 0, L_00000158b541b110;  1 drivers
+v00000158b5423a00_0 .net "G16", 0 0, L_00000158b541b2d0;  1 drivers
+v00000158b5423820_0 .net "G17", 0 0, L_00000158b541b420;  alias, 1 drivers
+v00000158b54240e0_0 .net "G2", 0 0, o00000158b542b3e8;  alias, 0 drivers
+v00000158b5423e60_0 .net "G3", 0 0, o00000158b542b418;  alias, 0 drivers
+v00000158b54238c0_0 .net "G5", 0 0, v00000158b53ddb30_0;  1 drivers
+v00000158b5423b40_0 .net "G6", 0 0, v00000158b5423460_0;  1 drivers
+v00000158b5423d20_0 .net "G7", 0 0, v00000158b54235a0_0;  1 drivers
+v00000158b5424180_0 .net "G8", 0 0, L_00000158b541b650;  1 drivers
+v00000158b5423f00_0 .net "G9", 0 0, L_00000158b541b570;  1 drivers
+S_00000158b53dcf40 .scope module, "DFF_0" "dff" 2 65, 2 51 0, S_00000158b53dd900;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "CK";
+    .port_info 1 /OUTPUT 1 "Q";
+    .port_info 2 /INPUT 1 "D";
+v00000158b53dda90_0 .net "CK", 0 0, o00000158b542af98;  alias, 0 drivers
+v00000158b53f30e0_0 .net "D", 0 0, L_00000158b541b5e0;  alias, 1 drivers
+v00000158b53ddb30_0 .var "Q", 0 0;
+E_00000158b53da5b0 .event posedge, v00000158b53dda90_0;
+S_00000158b53dd0d0 .scope module, "DFF_1" "dff" 2 66, 2 51 0, S_00000158b53dd900;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "CK";
+    .port_info 1 /OUTPUT 1 "Q";
+    .port_info 2 /INPUT 1 "D";
+v00000158b5424220_0 .net "CK", 0 0, o00000158b542af98;  alias, 0 drivers
+v00000158b5423320_0 .net "D", 0 0, L_00000158b541b1f0;  alias, 1 drivers
+v00000158b5423460_0 .var "Q", 0 0;
+S_00000158b54242e0 .scope module, "DFF_2" "dff" 2 67, 2 51 0, S_00000158b53dd900;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "CK";
+    .port_info 1 /OUTPUT 1 "Q";
+    .port_info 2 /INPUT 1 "D";
+v00000158b5423be0_0 .net "CK", 0 0, o00000158b542af98;  alias, 0 drivers
+v00000158b5423aa0_0 .net "D", 0 0, L_00000158b541b340;  alias, 1 drivers
+v00000158b54235a0_0 .var "Q", 0 0;
+    .scope S_00000158b53dcf40;
+T_0 ;
+    %wait E_00000158b53da5b0;
+    %load/vec4 v00000158b53f30e0_0;
+    %assign/vec4 v00000158b53ddb30_0, 0;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_00000158b53dd0d0;
+T_1 ;
+    %wait E_00000158b53da5b0;
+    %load/vec4 v00000158b5423320_0;
+    %assign/vec4 v00000158b5423460_0, 0;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_00000158b54242e0;
+T_2 ;
+    %wait E_00000158b53da5b0;
+    %load/vec4 v00000158b5423aa0_0;
+    %assign/vec4 v00000158b54235a0_0, 0;
+    %jmp T_2;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "C:\Users\Violet\Desktop\Tsinghua\SecondYearUp\WinterWork\demo_for_sequential\oneshot_batch_outputs\ISCAS89\s27_oneshot_k16.v";

@@ -27,10 +27,12 @@ namespace gem5
 C17_6keyDevice::C17_6keyDevice(const C17_6keyDeviceParams &params)
     : BasicPioDevice(params, 0x24),   // 0x00 ~ 0x23，这里 0x24 也够用了
       dut(new VC17_6keyTop()),
+      computeLatency(params.compute_latency),
       key_reg(0),
       start(false)
 {
-    DPRINTF(C17debug, "[C17_6keyDevice] configuration\n");
+    DPRINTF(C17debug, "[C17_6keyDevice] configuration computeLatency=%llu\n",
+            computeLatency);
 
     /*
     std::cout << "[C17_6keyDevice] ctor: pioAddr=0x"
@@ -113,6 +115,8 @@ C17_6keyDevice::write(PacketPtr pkt)
     DPRINTF(C17debug, "[C17_6keyDevice] Write data: 0x%x to address: 0x%x (daddr=0x%x)\n",
             data, pkt->getAddr(), daddr);
 
+    Tick delay = pioDelay;
+
     if (daddr == 0x00) {
         // 写 IN0 + start
         /*
@@ -168,6 +172,9 @@ C17_6keyDevice::write(PacketPtr pkt)
         << int(dut->done) << std::endl;
         */
 
+        // start 路径附加计算延迟，便于 sweep 时统一调参。
+        delay += computeLatency;
+
     } else if (daddr == 0x04) {
         // 写 key 寄存器：data LSB[5:0] -> key_data[5:0]
         key_reg = data;
@@ -190,7 +197,7 @@ C17_6keyDevice::write(PacketPtr pkt)
     }
 
     pkt->makeResponse();
-    return pioDelay;
+    return delay;
 }
 
 } // namespace gem5
