@@ -1,4 +1,9 @@
-hw_ip/
+hw_ip/**/obj_dir/
+hw_ip/**/*.o
+hw_ip/**/*.a
 programs/
-gem5_device/c17_dev/__pycache__
+gem5_device/**/__pycache__/
+__pycache__/
+*.pyc
+.DS_Store
 commit.sh
